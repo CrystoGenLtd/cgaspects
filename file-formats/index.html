@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -781,6 +781,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../features/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation & Movies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../features/planes/" class="md-nav__link">
         
   
@@ -929,6 +957,34 @@
     
   
     Lattice Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/topology-viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology Viewer
   
 
     
@@ -2086,8 +2142,8 @@
 - <code>_cell_angle_alpha</code>, <code>_cell_angle_beta</code>, <code>_cell_angle_gamma</code></p>
 <hr />
 <h3 id="crystogen-structure-file">CrystoGen Structure File<a class="headerlink" href="#crystogen-structure-file" title="Permanent link">&para;</a></h3>
-<p>The simulation structure file produced by CrystoGen. Contains lattice parameters and optionally crystallographic direction information.</p>
-<p>Auto-loaded if present in the data folder.</p>
+<p>The simulation structure file produced by CrystoGen. Contains lattice parameters and optionally crystallographic direction information, plus — for each tile (molecule) in the unit cell — its atom positions and its <strong>crystal net</strong>: the list of neighbouring tiles it connects to through faces, each with the relative unit-cell offset of that neighbour.</p>
+<p>Auto-loaded if present in the data folder. The molecule templates and net connectivity are what the <a href="../features/topology-viewer/">Topology Viewer</a> displays; a separate CrystoGen net file can optionally be imported there to annotate each connection with its interaction distance and energy.</p>
 <hr />
 <h3 id="size-file-sizecsv">Size File (<code>size.csv</code>)<a class="headerlink" href="#size-file-sizecsv" title="Permanent link">&para;</a></h3>
 <p>Contains crystal dimensions along each crystallographic direction at each time step. Used for <a href="../analysis/growth-rates/">Growth Rate Analysis</a>.</p>
@@ -2291,10 +2347,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

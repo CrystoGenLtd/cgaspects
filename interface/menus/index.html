@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -693,6 +693,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#animation-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Animation Menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#crystallography-menu" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -886,6 +897,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../features/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation & Movies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../features/planes/" class="md-nav__link">
         
   
@@ -1034,6 +1073,34 @@
     
   
     Lattice Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/topology-viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology Viewer
   
 
     
@@ -1675,6 +1742,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#animation-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Animation Menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#crystallography-menu" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1769,9 +1847,9 @@
 <td>Open the analysis output folder in the system file manager</td>
 </tr>
 <tr>
-<td>Render</td>
-<td><code>Ctrl+R</code></td>
-<td>Save the current 3D viewport as an image</td>
+<td>Export graphics…</td>
+<td><code>Ctrl+E</code></td>
+<td>Save the viewport as a PNG, a ray-traced (POV-Ray/Tachyon) image, or a 3D mesh</td>
 </tr>
 <tr>
 <td>Export XYZ</td>
@@ -1810,6 +1888,11 @@
 <td>Axes Settings</td>
 <td><code>Ctrl+Shift+A</code></td>
 <td>Configure axes rendering style, labels, and scale</td>
+</tr>
+<tr>
+<td>Sphere &amp; Lighting Settings</td>
+<td>—</td>
+<td>Configure sphere material, lighting, brightness, and ambient occlusion</td>
 </tr>
 <tr>
 <td>Toggle Point Info Panel</td>
@@ -1894,6 +1977,45 @@
 </tbody>
 </table>
 <hr />
+<h2 id="animation-menu">Animation Menu<a class="headerlink" href="#animation-menu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Shortcut</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyframe Timeline</td>
+<td><code>Ctrl+T</code></td>
+<td>Show or hide the keyframe timeline dock</td>
+</tr>
+<tr>
+<td>Add Keyframe Here</td>
+<td><code>K</code></td>
+<td>Capture the current view as a keyframe</td>
+</tr>
+<tr>
+<td>Render Animation…</td>
+<td>—</td>
+<td>Render the timeline to an MP4 video or PNG sequence (OpenGL or ray traced)</td>
+</tr>
+<tr>
+<td>Save Animation…</td>
+<td>—</td>
+<td>Save the keyframe timeline to a JSON file</td>
+</tr>
+<tr>
+<td>Load Animation…</td>
+<td>—</td>
+<td>Load a keyframe timeline from a JSON file</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="../../features/animation/">Animation &amp; Movie Rendering</a> for the full workflow.</p>
+<hr />
 <h2 id="crystallography-menu">Crystallography Menu<a class="headerlink" href="#crystallography-menu" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1924,8 +2046,14 @@
 <td><code>Shift+A</code></td>
 <td>Toggle between Cartesian and fractional coordinate display</td>
 </tr>
+<tr>
+<td>Topology Viewer</td>
+<td>—</td>
+<td>Open a standalone 3D view of the unit cell, crystal net connections, and site-type environments</td>
+</tr>
 </tbody>
 </table>
+<p>See <a href="../../features/topology-viewer/">Topology Viewer</a> for the full workflow.</p>
 <hr />
 <h2 id="tools-menu">Tools Menu<a class="headerlink" href="#tools-menu" title="Permanent link">&para;</a></h2>
 <table>
@@ -2024,10 +2152,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
