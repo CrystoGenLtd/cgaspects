@@ -124,7 +124,7 @@ class Crystallography:
                 - np.cos(alpha) ** 2
                 - np.cos(beta) ** 2
                 - np.cos(gamma) ** 2
-                + 2 * (np.cos(beta) * np.cos(gamma) * np.cos(gamma))
+                + 2 * (np.cos(alpha) * np.cos(beta) * np.cos(gamma))
             )
         )
 
