@@ -11,45 +11,32 @@ from ..utils.naming import simulation_id_from_path
 LOG = logging.getLogger("CA:AR-Dataframes")
 
 
-def merge_dicts(dict_list):
-    merged = {}
-
-    for d in dict_list:
-        for k, v in d.items():
-            if k in merged:
-                # If the key exists, merge values
-                if isinstance(merged[k], list) and isinstance(v, list):
-                    merged[k] += v
-                elif isinstance(merged[k], set) and isinstance(v, set):
-                    merged[k] |= v
-                else:
-                    raise TypeError(f"Unsupported types for merge: {type(merged[k])}, {type(v)}")
-            else:
-                merged[k] = v
-
-    return merged
+_SIM_PARAMS_SUFFIX = "_simulation_parameters.txt"
 
 
-def parse_simulation_parameters_file(path, directions, sim_num):
+def parse_simulation_parameters_file(path, directions):
+    """Read the final size along each direction from a simulation_parameters.txt file.
+
+    Sizes follow the "Size of crystal at frame output" header; if the block repeats
+    (one per frame) the last value wins. Directions the simulation did not track are
+    NaN, since a screen can vary which facets each simulation has.
+    """
     path = Path(path)
     lines = path.read_text().splitlines()
-
-    ar_keys = ["Simulation Number"] + directions
-    ar_dict = {k: [] for k in ar_keys}
-    frame: int | None = None
-    for line in lines:
-        if line.startswith("Size of crystal at frame output"):
-            frame = lines.index(line) + 1
-    if frame is None:
+    try:
+        start = lines.index("Size of crystal at frame output") + 1
+    except ValueError:
         raise ValueError(
             f"The line 'Size of crystal at frame output' was not found in the file\nFile: {path}."
-        )
-    ar_dict["Simulation Number"].append(sim_num + 1)
-    for len_line in lines[frame:]:
+        ) from None
+
+    row = {"Simulation Number": simulation_id_from_path(str(path).removesuffix(_SIM_PARAMS_SUFFIX))}
+    row.update({d: float("nan") for d in directions})
+    for len_line in lines[start:]:
         for direction in directions:
             if len_line.startswith(direction):
-                ar_dict[direction].append(float(len_line.split()[-2]))
-    return ar_dict
+                row[direction] = float(len_line.split()[-2])
+    return row
 
 
 def populate_aspect_ratios_for_selected_columns(df, selected):
@@ -59,42 +46,29 @@ def populate_aspect_ratios_for_selected_columns(df, selected):
 
 
 def build_cda(folders, folderpath, savefolder, directions, selected, singals=None):
-    path = Path(folderpath)
+    simulation_parameters_files = [
+        f
+        for folder in folders
+        for f in Path(folder).iterdir()
+        if not f.name.startswith("._") and f.name.endswith(_SIM_PARAMS_SUFFIX)
+    ]
 
-    ar_keys = ["Simulation Number"] + directions
-    LOG.debug("AR_keys %s", ar_keys)
-
-    simulation_parameters_files = []
-    # find all simulation_parameters.txt files
-    for folder in folders:
-        for f in Path(folder).iterdir():
-            if f.name.startswith("._"):
-                continue
-            elif f.name.endswith("simulation_parameters.txt"):
-                simulation_parameters_files.append(f)
-
-    ar_dict = merge_dicts(
-        [
-            parse_simulation_parameters_file(f, directions, i)
-            for i, f in enumerate(simulation_parameters_files)
-        ]
+    df = pd.DataFrame(
+        [parse_simulation_parameters_file(f, directions) for f in simulation_parameters_files],
+        columns=["Simulation Number"] + directions,
     )
 
-    ar_dict = treat_inconsistent_dict(ar_dict)
-    print_keys_and_value_lengths(ar_dict)
+    for direction in directions:
+        n_missing = int(df[direction].isna().sum())
+        if n_missing:
+            LOG.warning(
+                "Direction [%s] not present in %d of %d simulations; their CDA values are blank.",
+                direction,
+                n_missing,
+                len(df),
+            )
 
-    LOG.debug("CDA data frame dictionary:\n%s", ar_dict)
-    print(ar_dict)
-
-    try:
-        df = pd.DataFrame.from_dict(ar_dict)
-    except ValueError as v:
-        LOG.error(
-            "Potential corrupted input files. Please check "
-            "if simulation_parameters.txt files has all the information.\n%s",
-            v,
-        )
-
+    LOG.debug("CDA data frame:\n%s", df)
     populate_aspect_ratios_for_selected_columns(df, selected)
 
     return df
@@ -281,61 +255,3 @@ def collect_all(folder: Path = None, xyz_files: list[Path] = None, signals=None)
     else:
         LOG.warning("Couldn't create Aspect Ratio Dataframe.Please check the XYZ files provided.")
         return
-
-
-def print_keys_and_value_lengths(input_dict):
-    for key, value in input_dict.items():
-        if isinstance(value, list):
-            l = len(value)
-        elif isinstance(value, (int, str, float)):
-            l = 1
-        else:
-            raise TypeError(
-                "Expected a list of values or a single value of type int, str, or float."
-                f" Recieved: {value} Type[{value.__class__}]"
-            )
-
-        LOG.info(f"{key}: {l}")
-
-
-def treat_inconsistent_dict(input_dict: dict):
-    """
-    Attempts to recover the last length
-    from a dictionary that is potentially a result
-    of multiple lenght entries (a movie)
-
-    Parameters:
-        - input_dict (dict): Dictionary with direction lengths
-
-    Raises:
-        ValueError: When inconsistency is not due to multiple frames
-    """
-
-    index_col = None
-    for col in input_dict.keys():
-        if col.lower() in {"simulation number" or "solvent"}:
-            index_col = col
-
-    if index_col is None:
-        index_col = input_dict.keys()[0]
-        LOG.warning(
-            "'Simulation Number' or 'Solvent' not found as indexing columns. "
-            "Using the first column: %s",
-            index_col,
-        )
-
-    nsims = len(input_dict[index_col])
-
-    last_values = dict()
-    for key, values in input_dict.items():
-        if key == index_col:
-            last_values[key] = values
-        elif key != index_col and len(values) % nsims == 0:
-            last_values[key] = values[-1]
-        else:
-            raise ValueError(
-                "Found inconsistencies in the AR dictionary."
-                f" Length of values ({len(values)}) not "
-                f"divisioble by the number of simulations found: {nsims}"
-            )
-    return last_values

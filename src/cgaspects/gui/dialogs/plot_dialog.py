@@ -2656,8 +2656,6 @@ class PlottingDialog(QDialog):
         self.annot.xy = pos
         x, y = pos
 
-        _sim_id = "N/A"
-
         # Handle Site Analysis plots differently
         if self.plot_type == "Site Analysis" and hasattr(self, "_site_metadata"):
             if ind["ind"][0] < len(self._site_metadata):
@@ -2805,31 +2803,25 @@ class PlottingDialog(QDialog):
         row_data = self.df.iloc[ind["ind"][0]]
         # print(self.df.columns)
 
-        _sim_id = "N/A"
-        # Determine the correct index based on column presence
-        if "solvent" in self.df.columns:
-            index_key = "solvent"
-        elif "Solvent" in self.df.columns:
-            index_key = "Solvent"
-        else:
-            index_key = "Simulation Number"
+        sim_id = row_data.get("Simulation Number", row_data.iloc[0])
+        # A text column merged in from the summary file (e.g. the solvent name in a
+        # solvent screen) identifies the point better than the simulation number.
+        label_col = next(
+            (
+                c
+                for c in self.df.columns
+                if c not in ("Simulation Number", "Shape", "CDA_Permutation")
+                and not pd.api.types.is_numeric_dtype(self.df[c])
+            ),
+            None,
+        )
+        header = f"ID: {sim_id}"
+        if label_col is not None:
+            header += f"\n {row_data[label_col]}"
 
-        # Attempt to handle the simulation ID based on the index_key
-        try:
-            _sim_id = int(row_data[index_key] - 1)
-        except KeyError:
-            # Fallback to the first column if index_key is not found
-            _sim_id = row_data.iloc[0]
-        except TypeError:
-            # Handle cases where subtraction is not possible due to data type issues
-            _sim_id = row_data[index_key]
-
-        # Check if colour_data is available
+        text = f"{header}\n x: {x:.2f}\n y: {y:.2f}"
         if colour_data is not None:
-            color_val = colour_data[ind["ind"][0]]
-            text = f"Index: {_sim_id}\n x: {x:.2f}\n y: {y:.2f}\n {column_name}: {color_val:.2f}"
-        else:
-            text = f"Index: {_sim_id}\n x: {x:.2f}\n y: {y:.2f}"
+            text += f"\n {column_name}: {colour_data[ind['ind'][0]]:.2f}"
 
         self.annot.set_text(text)
         self.annot.get_bbox_patch().set_alpha(0.4)
