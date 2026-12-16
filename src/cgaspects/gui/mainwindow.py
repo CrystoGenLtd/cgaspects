@@ -302,9 +302,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def _setup_analysis_button_grid(self):
         """Replace the 3-button HBoxLayout with a 2×2 QGridLayout and add Clusters button."""
         # Create the new Clusters button
-        self.cluster_analysis_pushButton = QPushButton("Clusters")
+        self.cluster_analysis_pushButton = QPushButton("Clusters (beta)")
         self.cluster_analysis_pushButton.setEnabled(False)
-        self.cluster_analysis_pushButton.setToolTip("Perform cluster analysis (DBSCAN/OPTICS)")
+        self.cluster_analysis_pushButton.setToolTip(
+            "Beta: cluster, radial-profile and porosity analysis of XYZ point clouds"
+        )
         self.cluster_analysis_pushButton.setSizePolicy(self.aspect_ratio_pushButton.sizePolicy())
 
         # Find the HBoxLayout inside verticalLayout_2 and replace it with a 2×2 grid
