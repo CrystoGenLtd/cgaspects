@@ -2895,6 +2895,16 @@ class PlottingDialog(QDialog):
         self.annot.set_text(text)
         self.annot.get_bbox_patch().set_alpha(0.4)
 
+    def _place_annot(self):
+        """Open the tooltip towards the middle of the figure so it stays on screen."""
+        px, py = self.ax.transData.transform(self.annot.xy)
+        fig = self.figure.bbox
+        right = px > fig.x0 + fig.width / 2
+        top = py > fig.y0 + fig.height / 2
+        self.annot.xyann = (-15 if right else 15, -15 if top else 15)
+        self.annot.set_horizontalalignment("right" if right else "left")
+        self.annot.set_verticalalignment("top" if top else "bottom")
+
     def on_hover(self, event):
         vis = False
         if self.annot:
@@ -2919,6 +2929,7 @@ class PlottingDialog(QDialog):
                         ind,
                     )
                     if self.annot is not None:
+                        self._place_annot()
                         self.annot.set_visible(True)
                     self.figure.canvas.draw_idle()
 
